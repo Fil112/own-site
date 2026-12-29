@@ -1,35 +1,143 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>xkeylomt.space</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>xKeylo · xkeylomt.space — MT Studio</title>
+  <meta name="description" content="Портфолио и хаб проектов xKeylo (Fil112 / MT Studio): плагины для Minecraft, Android-приложения, игры и веб-проекты." />
+  <meta name="theme-color" content="#0b0d12" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://xkeylomt.space/" />
+  <meta property="og:title" content="xKeylo · MT Studio" />
+  <meta property="og:description" content="Сайты, плагины для Minecraft, Android-приложения, игры и боты от Фила (Fil112)." />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='64' y2='64' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%234f8cff'/%3E%3Cstop offset='1' stop-color='%237c5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='800' font-size='28' text-anchor='middle' fill='white'%3ExK%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="wrapper">
-    <header class="hero">
-      <div class="domain-badge" id="domain-badge"></div>
-      <h1 id="nickname"></h1>
-      <p class="role" id="role"></p>
-      <p class="about" id="about"></p>
-      <div class="socials" id="socials"></div>
-    </header>
+  <!-- Ambient background -->
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="aurora aurora-blue"></div>
+    <div class="aurora aurora-purple"></div>
+  </div>
+
+  <!-- Sticky glass navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span id="nav-domain">xkeylomt.space</span>
+      </a>
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="#sites">Сайты</a>
+        <a href="#projects">Проекты</a>
+        <a href="#stack">Стек</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrapper" id="top">
+    <!-- Hero -->
+    <section class="hero reveal">
+      <div class="hero-content">
+        <div class="hero-badges">
+          <span class="domain-badge" id="domain-badge"></span>
+          <span class="studio-badge" id="studio-badge"></span>
+        </div>
+        <h1 class="hero-title">
+          <span class="gradient-text" id="nickname"></span>
+          <span class="handle" id="handle"></span>
+        </h1>
+        <p class="role" id="role"></p>
+        <p class="about" id="about"></p>
+        <div class="socials" id="socials"></div>
+      </div>
+
+      <div class="hero-card" aria-label="Карточка разработчика">
+        <div class="window-bar">
+          <div class="window-dots" aria-hidden="true">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="window-title">developer.json</span>
+        </div>
+        <pre class="code-preview" id="code-preview"></pre>
+      </div>
+    </section>
+
+    <!-- Live summary stats -->
+    <section class="stats-strip reveal" id="stats-strip" aria-label="Сводка"></section>
 
     <main>
-      <section class="block">
-        <h2>Мои сайты</h2>
-        <div class="grid" id="sites-list"></div>
+      <!-- Sites -->
+      <section class="block reveal" id="sites">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">ПЛОЩАДКИ</span>
+            <h2>Мои сайты</h2>
+          </div>
+          <span class="section-count" id="sites-count"></span>
+        </div>
+        <div class="grid sites-grid" id="sites-list"></div>
       </section>
 
-      <section class="block">
-        <h2>Проекты</h2>
-        <div class="grid" id="projects-list"></div>
+      <!-- Projects -->
+      <section class="block reveal" id="projects">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">MT STUDIO</span>
+            <h2>Проекты</h2>
+          </div>
+          <span class="section-count" id="projects-count"></span>
+        </div>
+
+        <div class="toolbar">
+          <div class="filters" id="project-filters" role="tablist" aria-label="Фильтр проектов"></div>
+          <label class="search-box" aria-label="Поиск проектов">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input type="search" id="project-search" placeholder="Поиск по проектам или стеку..." autocomplete="off" />
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+        </div>
+
+        <div class="grid projects-grid" id="projects-list"></div>
+        <div class="empty-state" id="projects-empty" hidden>
+          Ничего не найдено. Попробуйте другой запрос или выберите «Все».
+        </div>
+      </section>
+
+      <!-- Stack -->
+      <section class="block reveal" id="stack">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">ТЕХНОЛОГИИ</span>
+            <h2>Стек и инструменты</h2>
+          </div>
+        </div>
+        <div class="stack-grid" id="stack-list"></div>
       </section>
     </main>
 
-    <footer>
-      <span id="footer-copy"></span>
+    <footer class="footer">
+      <div class="footer-left">
+        <span id="footer-copy"></span>
+        <div class="footer-links">
+          <a href="https://github.com/Fil112/own-site/blob/main/LICENSE_RU.md" target="_blank" rel="noopener">Лицензия (RU)</a>
+          <a href="https://github.com/Fil112/own-site/blob/main/LICENSE.md" target="_blank" rel="noopener">License (EN)</a>
+        </div>
+      </div>
+      <a href="#top" class="back-top" id="back-top">Наверх ↑</a>
     </footer>
   </div>
 
